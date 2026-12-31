@@ -2,13 +2,22 @@
 
 **English** | [Italiano](README.it.md)
 
-A library that adds traps to a Spring Boot application. People looking for a way in try addresses that a normal user almost never opens: Doorknob answers with fake content and reports the visit in the log.
+A library that adds traps to a Spring Boot application. People looking for a way in try addresses that a normal user almost never opens: Doorknob answers with fake content and reports the visit in the log. It is useful once your application is online, where automated programs try these addresses on any site they find.
 
-**Status:** third milestone, not yet published on Maven Central. The name is provisional.
+**Status:** fourth milestone, not yet published on Maven Central. The name is provisional.
 
 ## What it does today
 
-When someone opens `/.env`, they get a file with a made-up password. If someone then tries to log in with it, Doorknob recognises it:
+It sets four traps:
+
+| Address | Who looks for it | What they find |
+|---|---|---|
+| `/.env` | People looking for passwords left online | A fake configuration file |
+| `/actuator/env` | People attacking Spring Boot applications | A fake Actuator page |
+| `/.git/config` | People hoping to download the source code | A fake Git file |
+| `/wp-login.php` | Programs looking for WordPress sites | A fake login page |
+
+The first three contain a made-up password. If someone then tries to log in with it, Doorknob recognises it:
 
 ```text
 WARN [DOORKNOB] trap ip=203.0.113.7 method=GET path=/.env bait=K3f9aQxZ agent="curl/8.5.0"
@@ -60,6 +69,7 @@ You need Spring Boot 4.2 with Spring MVC, and Java 17 or later.
 | Property | What it is for |
 |---|---|
 | `doorknob.enabled` | `false` turns everything off |
+| `doorknob.traps.env-file`<br>`doorknob.traps.actuator-env`<br>`doorknob.traps.git-config`<br>`doorknob.traps.wp-login` | `false` turns off a single trap |
 | `doorknob.secret` | At least 32 random characters, used only here. Without it, fake passwords already handed out are no longer recognised after a restart |
 
 To create a secret: `openssl rand -hex 32`. Keep it out of your repository, for example in the `DOORKNOB_SECRET` environment variable.
@@ -71,7 +81,10 @@ To create a secret: `openssl rand -hex 32`. Keep it out of your repository, for 
 - Passwords mistyped by real users never end up in the log.
 - A wrong password counts only for addresses that already fell into a trap. Other visitors are never remembered.
 - Visitors are remembered in memory, up to 10,000 addresses: a restart forgets them, and each copy of the application has its own list.
-- A proxy that blocks `/.env` keeps the trap from going off.
+- A trap answers instead of your application. If you really use one of those addresses, turn that trap off. `/actuator/env` turns itself off when your application publishes the real page.
+- A security scan of your site will report these pages as problems: they are fake, but the scanner cannot know.
+- The fake login page never reads what is typed into it. It names no brand and asks not to be indexed, but a search engine or an antivirus could still mistake it for phishing. If that worries you, turn off `wp-login`.
+- A proxy that blocks these addresses keeps the traps from going off.
 - Behind a proxy, the logged IP is the proxy's, until the application is configured to recognise the real one (`server.forward-headers-strategy`).
 - Until then all visitors share one address, so a scan followed by a few mistyped passwords can produce a false `persistent`.
 - If the application lives under `/shop`, the trap answers at `/shop/.env`.
@@ -81,8 +94,9 @@ To create a secret: `openssl rand -hex 32`. Keep it out of your repository, for 
 
 | Class | Job |
 |---|---|
-| `DoorknobAutoConfiguration` | Turns the trap on when the library is present |
-| `TrapFilter` | Recognises `/.env` and answers with the fake file, before Spring Security |
+| `DoorknobAutoConfiguration` | Turns the traps on when the library is present |
+| `Trap` | An address and its fake content. The four traps are here |
+| `TrapFilter` | Recognises those addresses and answers before Spring Security |
 | `TrapHit` | The details of a visit |
 | `Baits` | Creates and recognises the fake passwords, without storing them |
 | `BaitSecret` | Chooses the secret they are derived from |
@@ -91,7 +105,7 @@ To create a secret: `openssl rand -hex 32`. Keep it out of your repository, for 
 | `Suspicion`, `SuspicionLevel` | What is known about a visitor when their level rises |
 | `TrapLogger` | Writes the warnings, cleaning up whatever the attacker wrote |
 
-The design choices are explained, in Italian, in the documents for the [first](docs/superpowers/specs/2026-12-31-first-trap-design.md), [second](docs/superpowers/specs/2026-12-31-bait-password-design.md) and [third milestone](docs/superpowers/specs/2026-12-31-suspicion-levels-design.md). To run the tests: `mvn test`.
+The design choices are explained, in Italian, in the documents for the [first](docs/superpowers/specs/2026-12-31-first-trap-design.md), [second](docs/superpowers/specs/2026-12-31-bait-password-design.md), [third](docs/superpowers/specs/2026-12-31-suspicion-levels-design.md) and [fourth milestone](docs/superpowers/specs/2026-12-31-more-traps-design.md). To run the tests: `mvn test`.
 
 ## Contributing
 
