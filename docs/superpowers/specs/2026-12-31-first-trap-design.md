@@ -1,6 +1,6 @@
 # Doorknob, tappa 1: la prima trappola
 
-Data: 31 dicembre 2026. Stato: da approvare. Nessun codice scritto.
+Data: 31 dicembre 2026. Stato: approvato da Fabio il 31 dicembre 2026.
 
 "Doorknob" (maniglia) è un nome provvisorio.
 
@@ -11,7 +11,7 @@ Una libreria open source che aggiunge trappole a un'applicazione Spring Boot. Ch
 ## Perché
 
 - È utile a chi ha un'app Spring Boot online e nessun team di sicurezza.
-- Fabio la costruisce da zero, per specializzarsi in sicurezza e dimostrare che sa creare qualcosa che serve.
+- Fabio vuole costruirla da zero, per specializzarsi in sicurezza e creare qualcosa che serve.
 - Altri possono contribuire: ogni trappola nuova è un pezzo piccolo.
 
 I progetti Spring Boot simili trovati finora sono applicazioni a sé, non librerie da aggiungere alla propria. OWASP AppSensor, il precedente più serio in Java, è fermo dal 2022.
@@ -100,7 +100,7 @@ Lo user agent lo scrive chi attacca. Se finisse nel log così com'è, potrebbe c
 
 ## Come si lavora
 
-Fabio scrive il codice, partendo ogni volta da un test. L'assistente spiega i pezzi nuovi, aiuta quando serve e fa review. Pull request piccole; il merge lo decide Fabio.
+L'assistente scrive il codice, partendo ogni volta da un test, e spiega le scelte. Fabio lo rilegge, fa la review e scrive lui quando ha tempo e il PC a portata di mano. Pull request piccole; il merge lo decide Fabio.
 
 ## Limiti noti
 
@@ -111,11 +111,11 @@ Fabio scrive il codice, partendo ogni volta da un test. L'assistente spiega i pe
 - Un attaccante attento può riconoscere il file finto, perché il codice è pubblico.
 - Gli indirizzi IP nei log possono essere dati personali: il README deve dirlo a chi usa la libreria.
 
-## Da controllare con Fabio
+## Approvato con il design
 
-1. Il nome. Va verificato che sia libero prima della tappa 5.
+1. Il nome Doorknob, provvisorio. Va verificato che sia libero prima della tappa 5.
 2. Spring Boot 4.2 come versione minima, senza supporto alla 3.
-3. La licenza: propongo MIT.
+3. Licenza MIT.
 
 ## Lasciato a chi sviluppa
 
