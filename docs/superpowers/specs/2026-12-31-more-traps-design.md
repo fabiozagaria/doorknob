@@ -1,6 +1,6 @@
 # Doorknob, tappa 4: tre nuove trappole
 
-Data: 31 dicembre 2026. Stato: da approvare. Nessun codice scritto.
+Data: 31 dicembre 2026. Stato: approvato da Fabio il 31 dicembre 2026.
 
 ## Che cosa aggiunge
 
@@ -99,18 +99,18 @@ Serve, per esempio, se l'applicazione fa da gateway verso un vero sito WordPress
 
 ## Finita quando
 
-- [ ] Ogni trappola risponde a `GET` e `HEAD` con il contenuto e il tipo giusti, e scrive una riga con il proprio percorso.
-- [ ] La password trovata in `/actuator/env` e in `/.git/config`, usata al login, fa scattare `attacker`.
-- [ ] Lo stesso visitatore trova la stessa password in tutte e tre le trappole che ne hanno una.
-- [ ] Il JSON finto è valido.
-- [ ] Con la pagina vera di Actuator pubblicata, risponde quella vera e non c'è nessun avviso. Con Actuator presente ma pagina non pubblicata, risponde la trappola.
-- [ ] Ogni interruttore spegne solo la propria trappola.
-- [ ] Senza Actuator tra le dipendenze l'applicazione parte.
-- [ ] Un `POST` a `/wp-login.php` passa all'applicazione e non produce avvisi.
-- [ ] Ogni risposta contiene `X-Robots-Tag: noindex`.
-- [ ] Indirizzi vicini, come `/actuator` e `/.git/HEAD`, passano senza modifiche.
-- [ ] I test delle tappe precedenti passano ancora.
-- [ ] Prova a mano su un'app vera.
+- [x] Ogni trappola risponde a `GET` e `HEAD` con il contenuto e il tipo giusti, e scrive una riga con il proprio percorso.
+- [x] La password trovata in `/actuator/env` e in `/.git/config`, usata al login, fa scattare `attacker`.
+- [x] Lo stesso visitatore trova la stessa password in tutte e tre le trappole che ne hanno una.
+- [x] Il JSON finto è valido.
+- [x] Con la pagina vera di Actuator pubblicata, risponde quella vera e non c'è nessun avviso. Con Actuator presente ma pagina non pubblicata, risponde la trappola.
+- [x] Ogni interruttore spegne solo la propria trappola.
+- [x] Senza Actuator tra le dipendenze l'applicazione parte.
+- [x] Un `POST` a `/wp-login.php` passa all'applicazione e non produce avvisi.
+- [x] Ogni risposta contiene `X-Robots-Tag: noindex`.
+- [x] Indirizzi vicini, come `/actuator` e `/.git/HEAD`, passano senza modifiche.
+- [x] I test delle tappe precedenti passano ancora.
+- [x] Prova a mano su un'app vera.
 
 ## Limiti noti
 
@@ -118,7 +118,7 @@ Serve, per esempio, se l'applicazione fa da gateway verso un vero sito WordPress
 - Un attaccante esperto può riconoscere le trappole: chi vede insieme una pagina WordPress e una di Spring Boot si insospettisce.
 - Un controllo di sicurezza automatico sul sito segnalerà queste pagine come problemi. Il README deve dirlo.
 
-## Da decidere con Fabio
+## Deciso con Fabio
 
 1. Le trappole nuove accese di default.
 2. La issue #8 (`/.git/config`) chiusa, perché la facciamo noi.

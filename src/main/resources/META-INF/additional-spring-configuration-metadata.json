@@ -10,6 +10,30 @@
       "name": "doorknob.secret",
       "type": "java.lang.String",
       "description": "Secret behind the bait passwords, at least 32 random characters used only for this. Without it, bait passwords are not recognised after a restart."
+    },
+    {
+      "name": "doorknob.traps.env-file",
+      "type": "java.lang.Boolean",
+      "description": "Whether to activate the trap at /.env.",
+      "defaultValue": true
+    },
+    {
+      "name": "doorknob.traps.actuator-env",
+      "type": "java.lang.Boolean",
+      "description": "Whether to activate the trap at /actuator/env. It is always off when the application publishes the real page.",
+      "defaultValue": true
+    },
+    {
+      "name": "doorknob.traps.git-config",
+      "type": "java.lang.Boolean",
+      "description": "Whether to activate the trap at /.git/config.",
+      "defaultValue": true
+    },
+    {
+      "name": "doorknob.traps.wp-login",
+      "type": "java.lang.Boolean",
+      "description": "Whether to activate the trap at /wp-login.php.",
+      "defaultValue": true
     }
   ]
 }
