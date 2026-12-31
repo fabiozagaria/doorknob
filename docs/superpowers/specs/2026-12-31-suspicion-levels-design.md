@@ -1,6 +1,6 @@
 # Doorknob, tappa 3: quanto è sospetto un visitatore
 
-Data: 31 dicembre 2026. Stato: da approvare. Nessun codice scritto.
+Data: 31 dicembre 2026. Stato: approvato da Fabio il 31 dicembre 2026.
 
 ## Che cosa aggiunge
 
@@ -75,18 +75,18 @@ I numeri (5 tentativi, 24 ore, 10.000 indirizzi) sono scelte ragionevoli, non mi
 
 ## Finita quando
 
-- [ ] Una trappola seguita da 5 password sbagliate produce una sola riga `persistent`. Con 4 non la produce.
-- [ ] Altre password sbagliate dopo la quinta non producono altre righe.
-- [ ] Cinque password sbagliate senza aver aperto trappole non producono nulla, e l'indirizzo non viene ricordato.
-- [ ] Una password finta produce una sola riga `attacker`, con `read_by` se chi l'ha letta è ancora in memoria.
-- [ ] Dopo `attacker`, altri segnali non fanno scendere il livello.
-- [ ] Un token scaduto o un account bloccato non contano.
-- [ ] Dopo 24 ore di silenzio si riparte da zero.
-- [ ] Con 10.001 indirizzi ne restano 10.000 ed esce quello fermo da più tempo.
-- [ ] Molti segnali nello stesso istante producono comunque una sola riga per livello.
-- [ ] Senza Spring Security l'applicazione parte e le trappole funzionano.
-- [ ] I test delle tappe 1 e 2 passano ancora.
-- [ ] Prova a mano su un'app vera.
+- [x] Una trappola seguita da 5 password sbagliate produce una sola riga `persistent`. Con 4 non la produce.
+- [x] Altre password sbagliate dopo la quinta non producono altre righe.
+- [x] Cinque password sbagliate senza aver aperto trappole non producono nulla, e l'indirizzo non viene ricordato.
+- [x] Una password finta produce una sola riga `attacker`, con `read_by` se chi l'ha letta è ancora in memoria.
+- [x] Dopo `attacker`, altri segnali non fanno scendere il livello.
+- [x] Un token scaduto o un account bloccato non contano.
+- [x] Dopo 24 ore di silenzio si riparte da zero.
+- [x] Con 10.001 indirizzi ne restano 10.000 ed esce quello fermo da più tempo.
+- [x] Molti segnali nello stesso istante producono comunque una sola riga per livello.
+- [x] Senza Spring Security l'applicazione parte e le trappole funzionano.
+- [x] I test delle tappe 1 e 2 passano ancora.
+- [x] Prova a mano su un'app vera.
 
 ## Limiti noti
 
@@ -95,7 +95,7 @@ I numeri (5 tentativi, 24 ore, 10.000 indirizzi) sono scelte ragionevoli, non mi
 - Chi ha molti indirizzi può farsi dimenticare riempiendo la memoria. Gli avvisi già scritti restano nel log.
 - Con più copie dell'app i tentativi si dividono tra le copie, e `read_by` può mancare.
 
-## Da decidere con Fabio
+## Deciso con Fabio
 
 1. Livelli al posto del punteggio.
 2. I tre numeri: 5 tentativi, 24 ore, 10.000 indirizzi.

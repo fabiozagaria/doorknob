@@ -34,9 +34,12 @@ class TrapFilter extends HttpFilter {
 
     private final transient TrapLogger trapLogger;
 
-    TrapFilter(Baits baits, TrapLogger trapLogger) {
+    private final transient Suspects suspects;
+
+    TrapFilter(Baits baits, TrapLogger trapLogger, Suspects suspects) {
         this.baits = baits;
         this.trapLogger = trapLogger;
+        this.suspects = suspects;
     }
 
     @Override
@@ -47,8 +50,10 @@ class TrapFilter extends HttpFilter {
             return;
         }
         String ip = request.getRemoteAddr();
+        String bait = baits.idFor(ip);
         trapLogger.trapVisited(new TrapHit(ip, request.getMethod(), request.getContextPath() + TRAP_PATH,
-                baits.idFor(ip), request.getHeader("User-Agent")));
+                bait, request.getHeader("User-Agent")));
+        suspects.trapVisited(ip, bait);
         sendFakeFile(FAKE_FILE.formatted(baits.passwordFor(ip)), request, response);
     }
 
