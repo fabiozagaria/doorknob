@@ -3,6 +3,8 @@ package io.github.fabiozagaria.doorknob;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.FilteredClassLoader;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -43,6 +45,31 @@ class DoorknobAutoConfigurationTest {
             String password = first.getBean(Baits.class).passwordFor("203.0.113.7");
             runner.run(second -> assertThat(second.getBean(Baits.class).findId(password)).isPresent());
         });
+    }
+
+    @Test
+    void worksWithoutActuator() {
+        new WebApplicationContextRunner().withConfiguration(DOORKNOB)
+                .withClassLoader(new FilteredClassLoader("org.springframework.boot.actuate"))
+                .run(context -> assertThat(context).hasNotFailed().getBeans(Trap.class).hasSize(4));
+    }
+
+    @ParameterizedTest
+    @CsvSource({ "env-file, /.env", "actuator-env, /actuator/env", "git-config, /.git/config",
+            "wp-login, /wp-login.php" })
+    void everySwitchTurnsOffOnlyItsOwnTrap(String name, String path) {
+        new WebApplicationContextRunner().withConfiguration(DOORKNOB)
+                .withPropertyValues("doorknob.traps." + name + "=false")
+                .run(context -> assertThat(context.getBeansOfType(Trap.class).values())
+                        .extracting(Trap::path).hasSize(3).doesNotContain(path));
+    }
+
+    @Test
+    void allTrapsCanBeTurnedOff() {
+        new WebApplicationContextRunner().withConfiguration(DOORKNOB)
+                .withPropertyValues("doorknob.traps.env-file=false", "doorknob.traps.actuator-env=false",
+                        "doorknob.traps.git-config=false", "doorknob.traps.wp-login=false")
+                .run(context -> assertThat(context).hasNotFailed().doesNotHaveBean(Trap.class));
     }
 
     @Test
