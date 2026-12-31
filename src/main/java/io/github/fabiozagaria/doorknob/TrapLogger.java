@@ -1,12 +1,13 @@
 package io.github.fabiozagaria.doorknob;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Writes trap visits and bait uses to the log. Values chosen by the client are cleaned first, so that
+ * Writes trap visits, bait uses and rising suspicion to the log. Values chosen by the client are cleaned first, so that
  * nobody can add fake lines or fields to the log.
  */
 class TrapLogger {
@@ -27,6 +28,13 @@ class TrapLogger {
 
     void baitUsed(String ip, String bait, String username) {
         log.warn("[DOORKNOB] bait used ip={} bait={} user=\"{}\"", cleanIp(ip), bait, clean(username));
+    }
+
+    void suspicionRaised(Suspicion suspicion) {
+        String readBy = suspicion.readBy() == null ? "" : " read_by=" + cleanIp(suspicion.readBy());
+        log.warn("[DOORKNOB] suspect ip={} level={} trap_visits={} failed_logins={}{}",
+                cleanIp(suspicion.ip()), suspicion.level().name().toLowerCase(Locale.ROOT),
+                suspicion.trapVisits(), suspicion.failedLogins(), readBy);
     }
 
     private static String cleanIp(String ip) {
