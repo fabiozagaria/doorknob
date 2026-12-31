@@ -1,33 +1,35 @@
 # Doorknob
 
-Una libreria che aggiunge trappole a un'applicazione Spring Boot. Chi cerca un punto debole prova indirizzi che un utente normale non apre quasi mai: Doorknob risponde con contenuti finti e segnala la visita nel log.
+**English** | [Italiano](README.it.md)
 
-**Stato:** seconda tappa, non ancora pubblicata su Maven Central. Il nome è provvisorio.
+A library that adds traps to a Spring Boot application. People looking for a way in try addresses that a normal user almost never opens: Doorknob answers with fake content and reports the visit in the log.
 
-## Che cosa fa oggi
+**Status:** second milestone, not yet published on Maven Central. The name is provisional.
 
-Quando qualcuno apre `/.env`, riceve un file con una password inventata. Se poi qualcuno prova a usarla per entrare, Doorknob lo riconosce:
+## What it does today
+
+When someone opens `/.env`, they get a file with a made-up password. If someone then tries to log in with it, Doorknob recognises it:
 
 ```text
 WARN [DOORKNOB] trap ip=203.0.113.7 method=GET path=/.env bait=K3f9aQxZ agent="curl/8.5.0"
 WARN [DOORKNOB] bait used ip=198.51.100.20 bait=K3f9aQxZ user="admin"
 ```
 
-Il codice `bait` collega le due righe: qui chi ha letto il file ha provato a entrare da un altro indirizzo.
+The `bait` code links the two lines: here, whoever read the file tried to log in from another address.
 
-Funziona anche se l'applicazione richiede il login. Tutte le altre richieste passano senza modifiche.
+It also works when the application requires a login. All other requests go through unchanged.
 
-## Come si usa
+## How to use it
 
-Serve Spring Boot 4.2 con Spring MVC, e Java 17 o successivo.
+You need Spring Boot 4.2 with Spring MVC, and Java 17 or later.
 
-1. Installa la libreria sul tuo computer:
+1. Install the library on your computer:
 
    ```bash
    mvn install
    ```
 
-2. Aggiungi la dipendenza alla tua applicazione:
+2. Add the dependency to your application:
 
    ```xml
    <dependency>
@@ -37,45 +39,49 @@ Serve Spring Boot 4.2 con Spring MVC, e Java 17 o successivo.
    </dependency>
    ```
 
-3. Avvia l'applicazione e prova:
+3. Start the application and try it:
 
    ```bash
    curl -i http://localhost:8080/.env
    ```
 
-### Impostazioni
+### Settings
 
-| Proprietà | A cosa serve |
+| Property | What it is for |
 |---|---|
-| `doorknob.enabled` | `false` spegne tutto |
-| `doorknob.secret` | Almeno 32 caratteri casuali, usati solo qui. Senza, dopo un riavvio le password finte già distribuite non si riconoscono più |
+| `doorknob.enabled` | `false` turns everything off |
+| `doorknob.secret` | At least 32 random characters, used only here. Without it, fake passwords already handed out are no longer recognised after a restart |
 
-Per creare un segreto: `openssl rand -hex 32`. Tienilo fuori dal repository, per esempio nella variabile d'ambiente `DOORKNOB_SECRET`.
+To create a secret: `openssl rand -hex 32`. Keep it out of your repository, for example in the `DOORKNOB_SECRET` environment variable.
 
-## Che cosa sapere prima di usarla
+## Before you use it
 
-- Osserva e segnala, non blocca nessuno. Non sostituisce aggiornamenti, autenticazione e firewall.
-- Riconosce chi usa la password solo se il login passa da Spring Security. Non funziona con login esterni (Google, Keycloak) o con un `ProviderManager` creato a mano.
-- Le password sbagliate degli utenti veri non finiscono mai nel log.
-- Un proxy che blocca `/.env` impedisce alla trappola di scattare.
-- Dietro un proxy, l'IP registrato è quello del proxy, finché l'applicazione non è configurata per riconoscerlo (`server.forward-headers-strategy`).
-- Se l'applicazione sta sotto `/shop`, la trappola risponde a `/shop/.env`.
-- Gli indirizzi IP e i codici `bait` nei log possono essere dati personali: decidi per quanto tempo conservarli.
+- It watches and reports, it does not block anyone. It does not replace updates, authentication or a firewall.
+- It recognises who uses the password only if the login goes through Spring Security. It does not work with external logins (Google, Keycloak) or with a `ProviderManager` created by hand.
+- Passwords mistyped by real users never end up in the log.
+- A proxy that blocks `/.env` keeps the trap from going off.
+- Behind a proxy, the logged IP is the proxy's, until the application is configured to recognise the real one (`server.forward-headers-strategy`).
+- If the application lives under `/shop`, the trap answers at `/shop/.env`.
+- IP addresses and `bait` codes in the log may be personal data: decide how long to keep them.
 
-## Come è fatta
+## How it is built
 
-| Classe | Compito |
+| Class | Job |
 |---|---|
-| `DoorknobAutoConfiguration` | Attiva la trappola quando la libreria è presente |
-| `TrapFilter` | Riconosce `/.env` e risponde con il file finto, prima di Spring Security |
-| `TrapHit` | I dati di una visita |
-| `Baits` | Crea e riconosce le password finte, senza salvarle |
-| `BaitSecret` | Sceglie il segreto da cui nascono |
-| `BaitLoginListener` | Ascolta i login falliti e riconosce chi usa una password finta |
-| `TrapLogger` | Scrive gli avvisi, ripulendo ciò che ha scritto chi attacca |
+| `DoorknobAutoConfiguration` | Turns the trap on when the library is present |
+| `TrapFilter` | Recognises `/.env` and answers with the fake file, before Spring Security |
+| `TrapHit` | The details of a visit |
+| `Baits` | Creates and recognises the fake passwords, without storing them |
+| `BaitSecret` | Chooses the secret they are derived from |
+| `BaitLoginListener` | Listens to failed logins and recognises who uses a fake password |
+| `TrapLogger` | Writes the warnings, cleaning up whatever the attacker wrote |
 
-Le scelte sono spiegate nei design della [prima](docs/superpowers/specs/2026-12-31-first-trap-design.md) e della [seconda tappa](docs/superpowers/specs/2026-12-31-bait-password-design.md). Per eseguire i test: `mvn test`.
+The design choices are explained, in Italian, in the documents for the [first](docs/superpowers/specs/2026-12-31-first-trap-design.md) and [second milestone](docs/superpowers/specs/2026-12-31-bait-password-design.md). To run the tests: `mvn test`.
 
-## Licenza
+## Contributing
+
+The [contributing guide](CONTRIBUTING.md) explains how to set up the project, where to start and how to report a vulnerability.
+
+## License
 
 [MIT](LICENSE)
