@@ -89,13 +89,13 @@ Lo user agent lo scrive chi attacca. Se finisse nel log così com'è, potrebbe c
 
 ## Finita quando
 
-- [ ] `GET /.env` restituisce `200` e il file finto, e scrive un solo avviso.
-- [ ] `HEAD /.env` restituisce `200` senza corpo e scrive l'avviso.
-- [ ] Funziona anche in un'app in cui Spring Security richiede il login ovunque. Il test fallisce se si sposta il filtro dopo Spring Security.
-- [ ] Un indirizzo normale risponde come senza la libreria e non scrive avvisi.
-- [ ] Uno user agent con un a capo produce comunque una sola riga di log.
-- [ ] Con `doorknob.enabled=false` la trappola non esiste.
-- [ ] Provata a mano con `curl` su una vera app Spring Boot.
+- [x] `GET /.env` restituisce `200` e il file finto, e scrive un solo avviso.
+- [x] `HEAD /.env` restituisce `200` senza corpo e scrive l'avviso.
+- [x] Funziona anche in un'app in cui Spring Security richiede il login ovunque. Il test fallisce se si sposta il filtro dopo Spring Security.
+- [x] Un indirizzo normale risponde come senza la libreria e non scrive avvisi.
+- [x] Uno user agent con un a capo produce comunque una sola riga di log.
+- [x] Con `doorknob.enabled=false` la trappola non esiste.
+- [x] Provata a mano con `curl` su una vera app Spring Boot.
 - [ ] Fabio sa spiegare perché il filtro viene prima di Spring Security.
 
 ## Come si lavora

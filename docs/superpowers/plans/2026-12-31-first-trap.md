@@ -31,8 +31,8 @@
 
 **Interfaces:** produce `record TrapHit(String ip, String method, String path, String userAgent)` e `void TrapLogger.log(TrapHit hit)`.
 
-- [ ] Test: riga esatta della spec; a capo e separatori Unicode sostituiti con `_`; virgolette sostituite con `'`; taglio a 200; user agent assente; IP con spazi.
-- [ ] `mvn test` fallisce, implementazione, `mvn test` passa, commit.
+- [x] Test: riga esatta della spec; a capo e separatori Unicode sostituiti con `_`; virgolette sostituite con `'`; taglio a 200; user agent assente; IP con spazi.
+- [x] `mvn test` fallisce, implementazione, `mvn test` passa, commit.
 
 ### Task 2: Filtro e auto-configurazione
 
@@ -40,13 +40,13 @@
 
 **Interfaces:** consuma `TrapLogger`; produce `TrapFilter(TrapLogger)` che estende `HttpFilter`, registrato con ordine `-200` per il solo dispatch `REQUEST`.
 
-- [ ] Test su un server vero, porta casuale: `GET` e `HEAD`, percorso codificato, context path, `POST`, indirizzo normale, app con login obbligatorio, `doorknob.enabled=false`.
-- [ ] `mvn test` fallisce, implementazione, `mvn test` passa.
-- [ ] Prova inversa: con ordine `0` il test dell'app protetta deve fallire. Ripristinare `-200`. Commit.
+- [x] Test su un server vero, porta casuale: `GET` e `HEAD`, percorso codificato, context path, `POST`, indirizzo normale, app con login obbligatorio, `doorknob.enabled=false`.
+- [x] `mvn test` fallisce, implementazione, `mvn test` passa.
+- [x] Prova inversa: con ordine `0` il test dell'app protetta deve fallire. Ripristinare `-200`. Commit.
 
 ### Task 3: Prova reale e documentazione
 
 **Files:** `README.md`, `LICENSE`, `.gitignore`
 
-- [ ] App Spring Boot separata, che usa la libreria installata: provare con `curl`.
-- [ ] README con uso, spegnimento e limiti. Commit.
+- [x] App Spring Boot separata, che usa la libreria installata: provare con `curl`.
+- [x] README con uso, spegnimento e limiti. Commit.
