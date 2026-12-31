@@ -23,13 +23,13 @@ class SecuredApplicationTest {
     @Test
     void trapAnswersBeforeTheLogin(CapturedOutput output) throws Exception {
         assertThat(TestHttp.send("GET", port, "/shop/.env").statusCode()).isEqualTo(200);
-        assertThat(output).contains("[TRAPPOLA]").contains("percorso=/shop/.env");
+        assertThat(output).contains("[DOORKNOB] trap").contains("path=/shop/.env");
     }
 
     @Test
     void otherPagesStillRequireTheLogin(CapturedOutput output) throws Exception {
         assertThat(TestHttp.send("GET", port, "/shop/private").statusCode()).isIn(302, 401);
-        assertThat(output).doesNotContain("[TRAPPOLA]");
+        assertThat(output).doesNotContain("[DOORKNOB] trap");
     }
 
     /** With no rules of its own, Spring Boot protects every page. */

@@ -2,12 +2,16 @@ package io.github.fabiozagaria.doorknob;
 
 import jakarta.servlet.DispatcherType;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication.Type;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.event.AbstractAuthenticationFailureEvent;
 
 /** Activates the traps in servlet web applications, unless {@code doorknob.enabled=false}. */
 @AutoConfiguration
@@ -22,11 +26,32 @@ public class DoorknobAutoConfiguration {
     static final int FILTER_ORDER = -200;
 
     @Bean
-    FilterRegistrationBean<TrapFilter> doorknobTrapFilter() {
+    Baits doorknobBaits(@Value("${doorknob.secret:}") String secret) {
+        return new Baits(BaitSecret.from(secret));
+    }
+
+    @Bean
+    TrapLogger doorknobTrapLogger() {
+        return new TrapLogger();
+    }
+
+    @Bean
+    FilterRegistrationBean<TrapFilter> doorknobTrapFilter(Baits baits, TrapLogger trapLogger) {
         FilterRegistrationBean<TrapFilter> registration = new FilterRegistrationBean<>(
-                new TrapFilter(new TrapLogger()));
+                new TrapFilter(baits, trapLogger));
         registration.setOrder(FILTER_ORDER);
         registration.setDispatcherTypes(DispatcherType.REQUEST);
         return registration;
+    }
+
+    /** Without Spring Security there are no failed logins to listen to, but the trap still works. */
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(AbstractAuthenticationFailureEvent.class)
+    static class LoginConfiguration {
+
+        @Bean
+        BaitLoginListener doorknobBaitLoginListener(Baits baits, TrapLogger trapLogger) {
+            return new BaitLoginListener(baits, trapLogger);
+        }
     }
 }

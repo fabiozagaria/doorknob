@@ -1,6 +1,6 @@
 # Doorknob, tappa 2: la password finta
 
-Data: 31 dicembre 2026. Stato: da approvare. Nessun codice scritto.
+Data: 31 dicembre 2026. Stato: approvato da Fabio il 31 dicembre 2026.
 
 ## Che cosa aggiunge
 
@@ -103,27 +103,28 @@ Senza Spring Security la libreria continua a funzionare come nella tappa 1.
 
 ## Finita quando
 
-- [ ] La password presa da `/.env` e usata nella pagina di login produce l'avviso, con lo stesso `bait` della visita. Lo stesso con HTTP Basic e con un controller che usa l'`AuthenticationManager` di Spring.
-- [ ] Una password sbagliata qualsiasi non produce avvisi e non compare mai nel log.
-- [ ] Una password con un carattere modificato non viene riconosciuta.
-- [ ] Stesso IP, stessa password. IP diversi o segreti diversi, password diverse.
-- [ ] Con lo stesso `doorknob.secret` una password resta valida dopo un riavvio.
-- [ ] Segreto assente o troppo corto: l'app parte e lo segnala. Il segreto non compare mai nel log.
-- [ ] La risposta a un login con la password finta è uguale a quella di un login sbagliato qualsiasi.
-- [ ] Un nome utente con un a capo produce una sola riga di log.
-- [ ] Senza Spring Security l'applicazione parte e la prima trappola funziona.
-- [ ] Prova a mano su un'app vera.
+- [x] La password presa da `/.env` e usata nella pagina di login produce l'avviso, con lo stesso `bait` della visita. Lo stesso con HTTP Basic e con un controller che usa l'`AuthenticationManager` di Spring.
+- [x] Una password sbagliata qualsiasi non produce avvisi e non compare mai nel log.
+- [x] Una password con un carattere modificato non viene riconosciuta.
+- [x] Stesso IP, stessa password. IP diversi o segreti diversi, password diverse.
+- [x] Con lo stesso `doorknob.secret` una password resta valida dopo un riavvio.
+- [x] Segreto assente o troppo corto: l'app parte e lo segnala. Il segreto non compare mai nel log.
+- [x] La risposta a un login con la password finta è uguale a quella di un login sbagliato qualsiasi.
+- [x] Un nome utente con un a capo produce una sola riga di log.
+- [x] Senza Spring Security l'applicazione parte e la prima trappola funziona.
+- [x] Prova a mano su un'app vera.
 
 ## Limiti noti
 
 - Dietro un proxy non configurato tutti sembrano avere lo stesso IP, quindi ricevono la stessa password. L'uso si riconosce comunque, ma non si sa chi ha letto il file.
+- Con IPv6 lo stesso visitatore può cambiare spesso indirizzo, e quindi ricevere password diverse.
 - Il codice `bait` è legato a un indirizzo IP: nei log va trattato come un dato personale, come l'IP.
 - Se l'app limita i tentativi di login prima di controllare la password, alcuni usi possono sfuggire.
 - Chi conosce il codice può riconoscere il file dalla struttura, anche se la password è diversa. Variare la struttura è un miglioramento per dopo.
 
-## Da decidere con Fabio
+## Deciso con Fabio
 
-1. **Messaggi del log in inglese**, come negli esempi. Propongo di cambiarli ora, visto che il formato cambia comunque e la libreria è pensata per essere pubblica.
+1. **Messaggi del log in inglese**, come negli esempi, perché la libreria è pensata per essere pubblica.
 2. Una password per indirizzo IP, come descritto sopra.
 
 ## Lasciato a chi sviluppa

@@ -17,20 +17,25 @@ class TrapFilter extends HttpFilter {
 
     private static final Set<String> TRAP_METHODS = Set.of("GET", "HEAD");
 
-    /** Entirely made up. The password deliberately does not look like a real service key. */
-    private static final byte[] FAKE_FILE = """
+    /** Entirely made up. {@code %1$s} is the bait password, reused as people often do. */
+    private static final String FAKE_FILE = """
             APP_ENV=production
             APP_DEBUG=false
             DB_HOST=127.0.0.1
             DB_PORT=5432
             DB_DATABASE=app
             DB_USERNAME=app_admin
-            DB_PASSWORD=winter-lantern-42
-            """.getBytes(StandardCharsets.UTF_8);
+            DB_PASSWORD=%1$s
+            ADMIN_USERNAME=admin
+            ADMIN_PASSWORD=%1$s
+            """;
+
+    private final transient Baits baits;
 
     private final transient TrapLogger trapLogger;
 
-    TrapFilter(TrapLogger trapLogger) {
+    TrapFilter(Baits baits, TrapLogger trapLogger) {
+        this.baits = baits;
         this.trapLogger = trapLogger;
     }
 
@@ -41,9 +46,10 @@ class TrapFilter extends HttpFilter {
             chain.doFilter(request, response);
             return;
         }
-        trapLogger.log(new TrapHit(request.getRemoteAddr(), request.getMethod(),
-                request.getContextPath() + TRAP_PATH, request.getHeader("User-Agent")));
-        sendFakeFile(request, response);
+        String ip = request.getRemoteAddr();
+        trapLogger.trapVisited(new TrapHit(ip, request.getMethod(), request.getContextPath() + TRAP_PATH,
+                baits.idFor(ip), request.getHeader("User-Agent")));
+        sendFakeFile(FAKE_FILE.formatted(baits.passwordFor(ip)), request, response);
     }
 
     private static boolean isTrap(HttpServletRequest request) {
@@ -56,13 +62,15 @@ class TrapFilter extends HttpFilter {
         return pathInfo == null ? request.getServletPath() : request.getServletPath() + pathInfo;
     }
 
-    private static void sendFakeFile(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    private static void sendFakeFile(String content, HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        byte[] body = content.getBytes(StandardCharsets.UTF_8);
         response.setContentType("text/plain;charset=UTF-8");
-        response.setContentLength(FAKE_FILE.length);
+        response.setContentLength(body.length);
         // A cached copy would hide later visits from us.
         response.setHeader("Cache-Control", "no-store");
         if (!"HEAD".equals(request.getMethod())) {
-            response.getOutputStream().write(FAKE_FILE);
+            response.getOutputStream().write(body);
         }
     }
 }
