@@ -76,6 +76,10 @@ Per creare un segreto: `openssl rand -hex 32`. Tienilo fuori dal repository, per
 
 Le scelte sono spiegate nei design della [prima](docs/superpowers/specs/2026-12-31-first-trap-design.md) e della [seconda tappa](docs/superpowers/specs/2026-12-31-bait-password-design.md). Per eseguire i test: `mvn test`.
 
+## Contribuire
+
+La [guida per chi contribuisce](CONTRIBUTING.md) spiega come preparare il progetto, da dove iniziare e come segnalare una vulnerabilità.
+
 ## Licenza
 
 [MIT](LICENSE)
