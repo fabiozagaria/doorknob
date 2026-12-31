@@ -36,8 +36,8 @@ class FirstTrapTest {
         assertThat(response.headers().firstValue("Content-Type")).hasValueSatisfying(
                 type -> assertThat(type).startsWith("text/plain"));
         assertThat(response.body()).contains("DB_PASSWORD=");
-        assertThat(output.toString()).containsOnlyOnce("[TRAPPOLA]")
-                .contains("ip=127.0.0.1 metodo=GET percorso=/.env agente=\"test-agent\"");
+        assertThat(output.toString()).containsOnlyOnce("[DOORKNOB] trap")
+                .containsPattern("trap ip=127\\.0\\.0\\.1 method=GET path=/\\.env bait=\\S{8} agent=\"test-agent\"");
     }
 
     @Test
@@ -46,19 +46,19 @@ class FirstTrapTest {
 
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.body()).isEmpty();
-        assertThat(output).contains("metodo=HEAD percorso=/.env");
+        assertThat(output).contains("method=HEAD path=/.env");
     }
 
     @Test
     void encodedPathAndQueryStringStillTrigger(CapturedOutput output) throws Exception {
         assertThat(TestHttp.send("GET", port, "/%2eenv?x=1").body()).contains("DB_PASSWORD=");
-        assertThat(output).contains("[TRAPPOLA]");
+        assertThat(output).contains("[DOORKNOB] trap");
     }
 
     @Test
     void postIsLeftAlone(CapturedOutput output) throws Exception {
         assertThat(TestHttp.send("POST", port, "/.env").body()).doesNotContain("DB_PASSWORD=");
-        assertThat(output).doesNotContain("[TRAPPOLA]");
+        assertThat(output).doesNotContain("[DOORKNOB] trap");
     }
 
     @Test
@@ -68,7 +68,7 @@ class FirstTrapTest {
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.body()).isEqualTo("hello");
         assertThat(TestHttp.send("GET", port, "/.env.example").statusCode()).isEqualTo(404);
-        assertThat(output).doesNotContain("[TRAPPOLA]");
+        assertThat(output).doesNotContain("[DOORKNOB] trap");
     }
 
     @Configuration(proxyBeanMethods = false)

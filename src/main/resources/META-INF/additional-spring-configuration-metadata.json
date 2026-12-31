@@ -5,6 +5,11 @@
       "type": "java.lang.Boolean",
       "description": "Whether to activate the traps.",
       "defaultValue": true
+    },
+    {
+      "name": "doorknob.secret",
+      "type": "java.lang.String",
+      "description": "Secret behind the bait passwords, at least 32 random characters used only for this. Without it, bait passwords are not recognised after a restart."
     }
   ]
 }

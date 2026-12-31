@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Writes trap hits to the log. Values chosen by the client are cleaned first, so that
+ * Writes trap visits and bait uses to the log. Values chosen by the client are cleaned first, so that
  * nobody can add fake lines or fields to the log.
  */
 class TrapLogger {
@@ -20,10 +20,17 @@ class TrapLogger {
 
     private static final Pattern WHITESPACE = Pattern.compile("\\s");
 
-    void log(TrapHit hit) {
-        log.warn("[TRAPPOLA] ip={} metodo={} percorso={} agente=\"{}\"",
-                WHITESPACE.matcher(clean(hit.ip())).replaceAll("_"), hit.method(), hit.path(),
-                clean(hit.userAgent()));
+    void trapVisited(TrapHit hit) {
+        log.warn("[DOORKNOB] trap ip={} method={} path={} bait={} agent=\"{}\"",
+                cleanIp(hit.ip()), hit.method(), hit.path(), hit.bait(), clean(hit.userAgent()));
+    }
+
+    void baitUsed(String ip, String bait, String username) {
+        log.warn("[DOORKNOB] bait used ip={} bait={} user=\"{}\"", cleanIp(ip), bait, clean(username));
+    }
+
+    private static String cleanIp(String ip) {
+        return WHITESPACE.matcher(clean(ip)).replaceAll("_");
     }
 
     private static String clean(String value) {
