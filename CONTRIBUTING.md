@@ -4,21 +4,21 @@ Thanks for your interest. Code, documentation, bug reports and questions are all
 
 ## Where to start
 
-- Issues labelled [good first issue](https://github.com/fabiozagaria/project-galaxy/labels/good%20first%20issue) are small and do not require knowing the whole project.
+- Issues labelled [good first issue](https://github.com/fabiozagaria/doorknob/labels/good%20first%20issue) are small and do not require knowing the whole project.
 - If you want to work on an issue, say so in a comment, so that two people don't do the same work.
 - For a new trap or a large change, open an issue first, so we can discuss it before you write code.
 
 ## Found a vulnerability?
 
-**Do not open a public issue.** Use [private reporting](https://github.com/fabiozagaria/project-galaxy/security/advisories/new).
+**Do not open a public issue.** Use [private reporting](https://github.com/fabiozagaria/doorknob/security/advisories/new).
 
 ## Setting up the project
 
 You need Java 17 or later, and Maven.
 
 ```bash
-git clone https://github.com/fabiozagaria/project-galaxy.git
-cd project-galaxy
+git clone https://github.com/fabiozagaria/doorknob.git
+cd doorknob
 git switch develop
 mvn verify
 ```

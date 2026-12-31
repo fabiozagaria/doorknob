@@ -2,6 +2,8 @@ package io.github.fabiozagaria.doorknob;
 
 import jakarta.servlet.DispatcherType;
 
+import java.time.InstantSource;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
@@ -36,9 +38,15 @@ public class DoorknobAutoConfiguration {
     }
 
     @Bean
-    FilterRegistrationBean<TrapFilter> doorknobTrapFilter(Baits baits, TrapLogger trapLogger) {
+    Suspects doorknobSuspects(TrapLogger trapLogger) {
+        return new Suspects(trapLogger, InstantSource.system());
+    }
+
+    @Bean
+    FilterRegistrationBean<TrapFilter> doorknobTrapFilter(Baits baits, TrapLogger trapLogger,
+            Suspects suspects) {
         FilterRegistrationBean<TrapFilter> registration = new FilterRegistrationBean<>(
-                new TrapFilter(baits, trapLogger));
+                new TrapFilter(baits, trapLogger, suspects));
         registration.setOrder(FILTER_ORDER);
         registration.setDispatcherTypes(DispatcherType.REQUEST);
         return registration;
@@ -50,8 +58,8 @@ public class DoorknobAutoConfiguration {
     static class LoginConfiguration {
 
         @Bean
-        BaitLoginListener doorknobBaitLoginListener(Baits baits, TrapLogger trapLogger) {
-            return new BaitLoginListener(baits, trapLogger);
+        BaitLoginListener doorknobBaitLoginListener(Baits baits, TrapLogger trapLogger, Suspects suspects) {
+            return new BaitLoginListener(baits, trapLogger, suspects);
         }
     }
 }
