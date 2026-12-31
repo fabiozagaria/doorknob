@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "doorknob.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to activate the traps.",
+      "defaultValue": true
+    }
+  ]
+}
